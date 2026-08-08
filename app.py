@@ -1,14 +1,14 @@
 import streamlit as st
-import google.generativeai as genai
+from google import genai
 from PyPDF2 import PdfReader
 from dotenv import load_dotenv
 import os
 
 load_dotenv()
 
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
+client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
 
-model = genai.GenerativeModel("gemini-1.5-flash")
+#model = genai.GenerativeModel("models/gemini-2.5-flash")
 
 st.set_page_config(page_title="Medical Report Analyzer")
 
@@ -64,7 +64,10 @@ if uploaded_file:
 
         with st.spinner("Analyzing..."):
 
-            response = model.generate_content(prompt)
+            response = client.models.generate_content(
+                model="gemini-3.5-flash",
+                contents=prompt,
+            )
 
             st.subheader("AI Analysis")
 
